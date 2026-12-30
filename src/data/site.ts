@@ -57,8 +57,8 @@ export const stats = [
 ];
 
 export const about = [
-  "I like staying with a product past its first release. I maintained one dating app for six years, through a framework migration and a new theming system.",
-  "I started out making logos and WordPress sites, and have since led teams and mentored junior developers. I still care as much about how an interface feels as how the API behind it is built.",
+  "I enjoy working across the entire stack: designing clean interfaces, architecting REST APIs, and everything in between, always with a focus on performance and user experience.",
+  "AI-assisted and agentic coding is now part of how I work. I've used Cursor (now Grok Build), Codex and Claude.",
 ];
 
 export const facts = [
