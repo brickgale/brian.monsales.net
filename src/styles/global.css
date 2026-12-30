@@ -162,6 +162,17 @@
     background: rgb(255 255 255 / 0.04);
     padding: 6px 14px;
   }
+  .pulse-dot {
+    position: relative;
+  }
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+  }
   .name-shine {
     background: linear-gradient(100deg, #2dd4bf 30%, #a7f3d0 50%, #14b8a6 70%);
     background-size: 220% 100%;
@@ -376,8 +387,34 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .pill-pulse {
+    animation: pill-pulse 2s ease-out infinite;
+  }
+  .pulse-dot::after {
+    animation: dot-pulse 2s ease-out infinite;
+  }
   .name-shine {
     animation: shine 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes pill-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(45 212 191 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgb(45 212 191 / 0);
+  }
+}
+@keyframes dot-pulse {
+  0% {
+    opacity: 0.8;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 2.8;
   }
 }
 @keyframes shine {
