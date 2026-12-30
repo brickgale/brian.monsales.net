@@ -17,6 +17,36 @@ export const socials = [
   { label: "Dribbble", href: "https://dribbble.com/brickgale" },
 ];
 
+// Icons are 24x24 outline paths.
+export const handles = [
+  {
+    label: "GitHub",
+    handle: "@brickgale",
+    href: "https://github.com/brickgale",
+    icon: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22",
+  },
+  {
+    label: "LinkedIn",
+    handle: "in/brianmonsales",
+    href: "https://www.linkedin.com/in/brianmonsales/",
+    icon: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  },
+  {
+    label: "Dribbble",
+    handle: "@brickgale",
+    href: "https://dribbble.com/brickgale",
+    icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.6 2.8c4.3 5.8 6.4 11 7.5 18.6M19.1 5.1C15 10 9.5 11.6 2.2 10.9M21.8 12.8c-6.4-1.4-12 .7-15.4 6.6",
+  },
+];
+
+export const countries = [
+  { code: "JP", name: "Japan" },
+  { code: "MY", name: "Malaysia" },
+  { code: "SG", name: "Singapore" },
+  { code: "TH", name: "Thailand" },
+  { code: "US", name: "United States" },
+];
+
 export const stats = [
   { value: 13, suffix: "+", label: "Years of experience" },
   { value: 34, suffix: "", label: "Projects" },

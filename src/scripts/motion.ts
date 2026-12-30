@@ -14,6 +14,24 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     stagger: 0.09,
   });
 
+  gsap.from("[data-bar]", { scaleX: 0, duration: 1.4, delay: 0.5, ease: "power2.out" });
+  // fromTo, not from: these sit inside [data-hero], which is hidden when the tween is created.
+  gsap.fromTo("[data-dot]", { opacity: 0.15 }, { opacity: 1, delay: 0.5, stagger: 1.4 / 34 });
+  gsap.fromTo(
+    "[data-flag]",
+    { opacity: 0, y: 8 },
+    { opacity: 1, y: 0, duration: 0.4, delay: 0.5, stagger: 0.25 }
+  );
+  // The photo drifts and tilts gently, like the floating mark on TindaFind.
+  gsap.fromTo(
+    "[data-photo]",
+    { y: 8, rotation: 1.5 },
+    { y: -8, rotation: 4, duration: 2.25, ease: "sine.inOut", yoyo: true, repeat: -1 }
+  );
+  gsap.utils.toArray<HTMLElement>("[data-float]").forEach((el, i) => {
+    gsap.to(el, { y: -10, duration: 2.2 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  });
+
   gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
     gsap.from(el, { textContent: 0, snap: { textContent: 1 }, duration: 1.4, delay: 0.5 });
   });

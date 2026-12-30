@@ -152,6 +152,75 @@
   .card[data-spotlight]:hover::after {
     opacity: 1;
   }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+    padding: 6px 14px;
+  }
+  .name-shine {
+    background: linear-gradient(100deg, #2dd4bf 30%, #a7f3d0 50%, #14b8a6 70%);
+    background-size: 220% 100%;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.04em;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(180deg, #fff 30%, #2dd4bf);
+    background-clip: text;
+    color: transparent;
+  }
+  .stat-label {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .handle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 16px;
+    background: rgb(16 20 19 / 0.85);
+    padding: 8px 14px 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.4);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s;
+  }
+  .handle:hover {
+    border-color: var(--color-accent);
+  }
+  .handle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #2dd4bf;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .handle small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+  }
   .chip {
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -202,6 +271,20 @@
   }
   details[open] summary {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name-shine {
+    animation: shine 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
   }
 }
 
