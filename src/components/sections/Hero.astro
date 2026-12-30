@@ -70,7 +70,11 @@ const spots = [
         <dl class="mt-10 grid gap-3 sm:grid-cols-3" data-hero>
           <div class="card stat" data-spotlight>
             <svg class="stat-art" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={art.years}></path>
+              <linearGradient id="art-years" y1="0" x2="0" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0.3" stop-color="#fff"></stop>
+                <stop offset="1" stop-color="#2dd4bf"></stop>
+              </linearGradient>
+              <path d={art.years} stroke="url(#art-years)"></path>
             </svg>
             <dd class="stat-number"><span data-count={years.value}>{years.value}</span>+</dd>
             <dt class="stat-label">{years.label}</dt>
@@ -85,7 +89,17 @@ const spots = [
           </div>
           <div class="card stat min-w-0" data-spotlight>
             <svg class="stat-art" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={art.projects}></path>
+              <linearGradient
+                id="art-projects"
+                y1="0"
+                x2="0"
+                y2="24"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0.3" stop-color="#fff"></stop>
+                <stop offset="1" stop-color="#2dd4bf"></stop>
+              </linearGradient>
+              <path d={art.projects} stroke="url(#art-projects)"></path>
             </svg>
             <dd class="stat-number"><span data-count={projects.value}>{projects.value}</span></dd>
             <dt class="stat-label">{projects.label}</dt>
@@ -103,7 +117,17 @@ const spots = [
           </div>
           <div class="card stat" data-spotlight>
             <svg class="stat-art" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={art.countries}></path>
+              <linearGradient
+                id="art-countries"
+                y1="0"
+                x2="0"
+                y2="24"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0.3" stop-color="#fff"></stop>
+                <stop offset="1" stop-color="#2dd4bf"></stop>
+              </linearGradient>
+              <path d={art.countries} stroke="url(#art-countries)"></path>
             </svg>
             <dd class="stat-number"><span data-count={shipped.value}>{shipped.value}</span></dd>
             <dt class="stat-label">{shipped.label}</dt>
