@@ -1,7 +1,7 @@
 /** All page copy lives here, so it can be edited without touching components. */
 
 export const email = "brianmonsales@gmail.com";
-export const resume = "/Resume-2025.pdf";
+export const resume = "/Resume-2026.pdf";
 
 export const intro =
   "I build web applications end to end, from pixel-perfect frontends to scalable APIs. In 13 years I've shipped dating apps, job boards and online stores across Asia and the US.";
