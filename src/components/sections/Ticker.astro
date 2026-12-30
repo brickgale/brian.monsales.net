@@ -18,6 +18,14 @@ import { tech } from "../../data/site";
                 class:list={[
                   "size-4.5 object-contain",
                   ["php", "bash"].includes(t.icon) && "brightness-30",
+                  // Logos drawn in white for dark backgrounds: the tiles here are white.
+                  [
+                    "astro_dark",
+                    "github-dark",
+                    "jquery_dark",
+                    "prisma_dark",
+                    "socketio-dark",
+                  ].includes(t.icon) && "brightness-0",
                 ]}
               />
             </span>

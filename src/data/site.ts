@@ -61,6 +61,12 @@ export const about = [
   "I enjoy working across the entire stack: designing clean interfaces, architecting REST APIs, and everything in between. I've shipped projects for companies in Japan, Malaysia, Singapore, Thailand, and the US, always with a focus on performance and user experience.",
 ];
 
+export const facts = [
+  { label: "Based in", value: "Tagbilaran City, Bohol (UTC+8)" },
+  { label: "Languages", value: "English, Tagalog, Bisaya" },
+  { label: "Studied", value: "BSIT, Holy Name University" },
+];
+
 export const tech: { name: string; icon: string }[] = (
   [
     ["HTML", "html"],
