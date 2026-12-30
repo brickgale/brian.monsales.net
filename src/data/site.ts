@@ -4,7 +4,7 @@ export const email = "brianmonsales@gmail.com";
 export const resume = "/Resume-2025.pdf";
 
 export const intro =
-  "I build web applications end to end, from pixel-perfect frontends to scalable APIs. Over 13 years that has meant dating platforms, job boards, assessment tools and online stores for teams across Asia and the US. Outside my full-time job, I make my own products at re:setlabs.";
+  "I build web applications end to end, from pixel-perfect frontends to scalable APIs. Over 13 years that has meant dating platforms, job boards, assessment tools and online stores for teams across Asia and the US.";
 
 export const nav = [
   { label: "About", href: "#about" },
