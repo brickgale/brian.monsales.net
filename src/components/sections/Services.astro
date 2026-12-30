@@ -9,10 +9,14 @@ import { services } from "../../data/site";
     <div class="grid gap-5 md:grid-cols-3">
       {
         services.map((s) => (
-          <article class="card flex flex-col" data-reveal data-spotlight>
+          <article
+            class="card flex flex-col md:row-span-3 md:grid md:grid-rows-subgrid md:gap-0"
+            data-reveal
+            data-spotlight
+          >
             <h3 class="font-display text-2xl">{s.title}</h3>
             <p class="mt-3 mb-6 text-(--muted)">{s.body}</p>
-            <ul class="mt-auto flex flex-wrap gap-2">
+            <ul class="flex flex-wrap content-start gap-2">
               {s.tech.map((t) => (
                 <li class="chip">{t}</li>
               ))}
