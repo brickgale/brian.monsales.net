@@ -49,9 +49,9 @@
 
 <svelte:window onkeydown={(e) => e.key === "Escape" && (open = false)} />
 
-<header class="fixed inset-x-0 top-3 z-50 px-3">
+<header class="fixed inset-x-0 top-3 z-50 px-6">
   <div
-    class="mx-auto max-w-4xl rounded-3xl border border-white/12 bg-[#101413]/80 text-white shadow-lg backdrop-blur-md"
+    class="mx-auto max-w-[1112px] rounded-3xl border border-white/12 bg-[#101413]/80 text-white shadow-lg backdrop-blur-md"
   >
     <div class="flex items-center justify-between py-2 pr-2 pl-5">
       <a href="#home" class="flex items-center gap-2.5 font-display text-lg font-bold">
