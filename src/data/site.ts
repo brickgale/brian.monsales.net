@@ -57,8 +57,8 @@ export const stats = [
 ];
 
 export const about = [
-  "I'm a Full Stack Web Developer based in the Philippines with 13+ years of experience building web applications across industries, from dating platforms and job boards to assessment tools and e-commerce stores.",
-  "I enjoy working across the entire stack: designing clean interfaces, architecting REST APIs, and everything in between. I've shipped projects for companies in Japan, Malaysia, Singapore, Thailand, and the US, always with a focus on performance and user experience.",
+  "I like staying with a product past its first release. I maintained one dating app for six years, through a framework migration and a new theming system.",
+  "I started out making logos and WordPress sites, and have since led teams and mentored junior developers. I still care as much about how an interface feels as how the API behind it is built.",
 ];
 
 export const facts = [
