@@ -16,7 +16,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
 
   gsap.from("[data-bar]", { scaleX: 0, duration: 1.4, delay: 0.5, ease: "power2.out" });
   // fromTo, not from: these sit inside [data-hero], which is hidden when the tween is created.
-  gsap.fromTo("[data-dot]", { opacity: 0.15 }, { opacity: 1, delay: 0.5, stagger: 1.4 / 34 });
   gsap.fromTo(
     "[data-flag]",
     { opacity: 0, y: 8 },

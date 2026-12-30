@@ -199,6 +199,32 @@
     color: var(--muted);
     font-size: 13px;
   }
+  .names {
+    display: grid;
+    gap: 2px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  }
+  .names-track {
+    display: flex;
+    width: max-content;
+  }
+  .names-track span::after {
+    content: "·";
+    margin-inline: 7px;
+    color: var(--accent-text);
+  }
+  .countries {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
   .handle {
     display: flex;
     align-items: center;
@@ -387,6 +413,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .names-track {
+    animation: ticker 22s linear infinite;
+  }
+  .names-track.is-reverse {
+    animation-duration: 30s;
+    animation-direction: reverse;
+  }
   .pill-pulse {
     animation: pill-pulse 2s ease-out infinite;
   }

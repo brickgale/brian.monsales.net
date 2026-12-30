@@ -1,8 +1,19 @@
 ---
 import DotGrid from "@components/DotGrid.svelte";
-import { countries, handles, resetlabs, resume, stats } from "../../data/site";
+import {
+  clientWork,
+  countries,
+  handles,
+  intro,
+  moreWork,
+  resetlabs,
+  resume,
+  stats,
+} from "../../data/site";
 
 const [years, projects, shipped] = stats;
+// Two rows of real project names drifting past under the project count.
+const rows = [clientWork, moreWork].map((list) => list.map((p) => p.name));
 // Where each handle floats around the photo.
 const spots = [
   "-left-6 top-8 sm:-left-20",
@@ -39,9 +50,8 @@ const spots = [
 
     <div class="mt-8 grid items-center gap-14 lg:grid-cols-[1fr_300px] lg:gap-32 lg:pr-14">
       <div>
-        <p class="max-w-xl text-lg text-(--muted) md:text-xl" data-hero>
-          Building performant, user-friendly web experiences, from pixel-perfect frontends to
-          scalable APIs.
+        <p class="text-lg leading-relaxed text-(--muted) md:text-xl md:leading-relaxed" data-hero>
+          {intro}
         </p>
         <div class="mt-7 flex flex-wrap gap-3" data-hero>
           <a href="#projects" class="btn btn-primary" data-magnet>View projects</a>
@@ -61,16 +71,17 @@ const spots = [
               </p>
             </div>
           </div>
-          <div class="card stat" data-spotlight>
+          <div class="card stat min-w-0" data-spotlight>
             <dd class="stat-number"><span data-count={projects.value}>{projects.value}</span></dd>
             <dt class="stat-label">{projects.label}</dt>
-            <div
-              class="mt-auto grid grid-cols-[repeat(17,minmax(0,1fr))] gap-[3px] pt-4"
-              aria-hidden="true"
-            >
+            <div class="names mt-auto pt-4" aria-hidden="true">
               {
-                Array.from({ length: projects.value }, () => (
-                  <span class="bg-accent aspect-square w-full max-w-1.5 rounded-full" data-dot />
+                rows.map((names, row) => (
+                  <div class:list={["names-track", row && "is-reverse"]}>
+                    {[...names, ...names].map((name) => (
+                      <span>{name}</span>
+                    ))}
+                  </div>
                 ))
               }
             </div>
@@ -78,16 +89,8 @@ const spots = [
           <div class="card stat" data-spotlight>
             <dd class="stat-number"><span data-count={shipped.value}>{shipped.value}</span></dd>
             <dt class="stat-label">{shipped.label}</dt>
-            <ul class="mt-auto flex flex-wrap gap-1 pt-4">
-              {
-                countries.map((c) => (
-                  <li class="chip px-1!" title={c.name} data-flag>
-                    <abbr title={c.name} class="no-underline">
-                      {c.code}
-                    </abbr>
-                  </li>
-                ))
-              }
+            <ul class="countries mt-auto pt-4">
+              {countries.map((c) => <li data-flag>{c.name}</li>)}
             </ul>
           </div>
         </dl>
