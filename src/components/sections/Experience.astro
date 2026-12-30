@@ -5,7 +5,7 @@ import { experience } from "../../data/site";
 const groups = [experience.slice(0, 4), experience.slice(4)];
 ---
 
-<section id="experience" class="section section-alt">
+<section id="experience" class="section section-alt bg-glow">
   <div class="wrap">
     <SectionHead kicker="Experience" title="Work history" />
     {
@@ -22,7 +22,7 @@ const groups = [experience.slice(0, 4), experience.slice(4)];
                   <p class="font-semibold">{e.company}</p>
                 </div>
                 <div>
-                  <h3 class="font-outfit text-xl">{e.role}</h3>
+                  <h3 class="font-display text-xl">{e.role}</h3>
                   <p class="mt-2 mb-4 max-w-2xl text-(--muted)">{e.body}</p>
                   <ul class="flex flex-wrap gap-2">
                     {e.tags.map((t) => (

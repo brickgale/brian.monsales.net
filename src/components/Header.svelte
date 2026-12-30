@@ -54,7 +54,7 @@
     class="mx-auto max-w-4xl rounded-3xl border border-white/12 bg-[#101413]/80 text-white shadow-lg backdrop-blur-md"
   >
     <div class="flex items-center justify-between py-2 pr-2 pl-5">
-      <a href="#home" class="flex items-center gap-2.5 font-outfit text-lg font-bold">
+      <a href="#home" class="flex items-center gap-2.5 font-display text-lg font-bold">
         <span class="logo inline-block size-6 bg-white"></span>
         Brian Monsales
       </a>

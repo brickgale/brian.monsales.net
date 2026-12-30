@@ -3,7 +3,7 @@ import SectionHead from "@components/SectionHead.astro";
 import { clientWork, moreWork } from "../../data/site";
 ---
 
-<section id="projects" class="section">
+<section id="projects" class="section bg-dots">
   <div class="wrap">
     <SectionHead
       kicker="Client work"
@@ -26,7 +26,7 @@ import { clientWork, moreWork } from "../../data/site";
               <p class="text-sm text-(--muted)">
                 {p.company} · {p.date}
               </p>
-              <h3 class="mt-1 font-outfit text-2xl">{p.name}</h3>
+              <h3 class="mt-1 font-display text-2xl">{p.name}</h3>
               <p class="mt-2 mb-5 text-(--muted)">{p.body}</p>
               <ul class="mb-5 flex flex-wrap gap-2">
                 {p.tech.map((t) => (
@@ -43,7 +43,7 @@ import { clientWork, moreWork } from "../../data/site";
         ))
       }
     </div>
-    <h3 class="mt-16 mb-4 font-outfit text-xl" data-reveal>Earlier projects</h3>
+    <h3 class="mt-16 mb-4 font-display text-xl" data-reveal>Earlier projects</h3>
     <ul class="grid gap-x-10 md:grid-cols-2">
       {
         moreWork.map((p) => (

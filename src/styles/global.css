@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&family=Gantari:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@100..900&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Gantari", sans-serif;
-  --font-outfit: "Outfit", sans-serif;
+  --font-sans: "Geist", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
   --color-accent: #14b8a6;
   --color-accent-soft: #5eead4;
 }
@@ -43,7 +43,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-outfit);
+    font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.15;
     text-wrap: balance;
@@ -63,6 +63,39 @@
   }
   .section {
     padding-block: clamp(72px, 10vw, 128px);
+  }
+  /* Quiet section backgrounds, drawn behind the content. */
+  .bg-grid,
+  .bg-dots,
+  .bg-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .bg-grid::before,
+  .bg-dots::before,
+  .bg-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .bg-grid::before {
+    background-image:
+      linear-gradient(rgb(20 184 166 / 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(20 184 166 / 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000, transparent);
+  }
+  .bg-dots::before {
+    background-image: radial-gradient(rgb(20 184 166 / 0.36) 1.2px, transparent 1.6px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 60% 40% at 100% 0%, #000, transparent);
+  }
+  .bg-glow::after {
+    background:
+      radial-gradient(600px circle at 90% 15%, rgb(20 184 166 / 0.13), transparent 70%),
+      radial-gradient(500px circle at 0% 100%, rgb(20 184 166 / 0.09), transparent 70%);
   }
   .section-alt {
     background: var(--bg-alt);
@@ -133,7 +166,7 @@
     border: 1px solid transparent;
     border-radius: 999px;
     padding: 12px 24px;
-    font-family: var(--font-outfit);
+    font-family: var(--font-display);
     font-weight: 600;
     cursor: pointer;
     transition:
@@ -163,21 +196,6 @@
   }
   .logo {
     mask: url(/logo-white.svg) no-repeat center / contain;
-  }
-  .phone {
-    aspect-ratio: 393 / 798;
-    max-width: 280px;
-    border: 8px solid #222827;
-    border-radius: 36px;
-    object-fit: cover;
-  }
-  [data-shot] {
-    max-width: none;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  [data-shot].is-on {
-    opacity: 1;
   }
   summary {
     list-style: none;

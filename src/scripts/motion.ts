@@ -3,22 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// TindaFind story: swap the sticky phone as each step reaches the middle of the screen.
-const shots = gsap.utils.toArray<HTMLElement>("[data-shot]");
-gsap.utils.toArray<HTMLElement>("[data-step]").forEach((step) => {
-  const show = () =>
-    shots.forEach((shot) =>
-      shot.classList.toggle("is-on", shot.dataset.shot === step.dataset.step)
-    );
-  ScrollTrigger.create({
-    trigger: step,
-    start: "top center",
-    end: "bottom center",
-    onEnter: show,
-    onEnterBack: show,
-  });
-});
-
 const mm = gsap.matchMedia();
 
 mm.add("(prefers-reduced-motion: no-preference)", () => {

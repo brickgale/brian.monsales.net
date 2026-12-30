@@ -101,34 +101,26 @@ export const services = [
   },
 ];
 
+export const resetlabs = {
+  name: "re:setlabs",
+  role: "Founder",
+  body: "My software studio in Bohol, building practical software for local businesses: our own products, like TindaFind, and custom tools.",
+  href: "https://resetlabs.pages.dev/",
+};
+
 export const tindafind = {
   name: "TindaFind",
   by: "A re:setlabs product",
   title: "Find hot bread and rolling tindahan near you.",
   intro:
-    "Malunggay pandesal on wheels, food trucks and other mobile vendors in the Philippines, on one live map. Shoppers see who's out right now. Vendors check in with a pin that expires.",
+    "A live map of pandesal on wheels, food trucks and other mobile vendors in the Philippines. Vendors check in with a pin that expires.",
   href: "https://tindafind.vercel.app",
-  tech: ["Next.js", "PostgreSQL", "Prisma", "Leaflet"],
-  steps: [
-    {
-      title: "See who's out right now",
-      body: "A live map of vendors with type filters, search, and Open now in Philippine time.",
-      image: "/work/tindafind/phone-map.webp",
-      alt: "TindaFind map on a phone with live vendor pins",
-    },
-    {
-      title: "Know before you walk",
-      body: "Tap a pin to see how far the stall is, its rating, when it checked in and when it packs up.",
-      image: "/work/tindafind/phone-stall.webp",
-      alt: "TindaFind stall sheet showing distance, rating and closing time",
-    },
-    {
-      title: "Call, get directions, go",
-      body: "Call or text the vendor, open directions, and save favourites to get an alert when they go live.",
-      image: "/work/tindafind/phone-hours.webp",
-      alt: "TindaFind stall actions and weekly hours",
-    },
+  features: [
+    "Live vendor map with type filters",
+    "Distance, ratings and closing time",
+    "Alerts when a saved stall goes live",
   ],
+  tech: ["Next.js", "PostgreSQL", "Prisma", "Leaflet"],
 };
 
 export const yomiru = {
