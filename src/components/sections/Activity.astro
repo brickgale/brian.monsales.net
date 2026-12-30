@@ -1,0 +1,235 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { accounts, getContributions } from "../../data/contributions";
+import { contributions, graphHtml, number, series, stats, totals } from "../../scripts/graph";
+
+// A production build stops if GitHub can't be read; local dev just skips the section.
+const periods = await getContributions().catch((error) => {
+  if (!import.meta.env.DEV) throw error;
+  console.warn(error);
+  return null;
+});
+
+const updated = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+const cards = [{ user: "", label: "All accounts" }, ...accounts];
+---
+
+{
+  periods && (
+    <section id="activity" class="section band-dark bg-grid bg-glow">
+      <div class="wrap">
+        <SectionHead
+          kicker="GitHub activity"
+          title="My code, day by day"
+          sub="Contributions from my personal and work accounts. Pick a year, or point at a day."
+        />
+
+        <div
+          class="grid grid-cols-2 gap-3 lg:grid-cols-4"
+          role="group"
+          aria-label="Show account"
+          data-reveal
+        >
+          {cards.map((card, i) => (
+            <button type="button" class="account" aria-pressed={i === 0} data-account={i - 1}>
+              <span class="text-xs text-(--muted)">{card.label}</span>
+              <span class="truncate text-sm font-semibold">
+                {card.user ? `@${card.user}` : "Combined"}
+              </span>
+              <span class="stat-number mt-2" data-total>
+                {number(totals(periods[0])[i])}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="years mt-3" role="group" aria-label="Show year" data-reveal>
+          {periods.map((period, i) => (
+            <button type="button" class="year" aria-pressed={i === 0} data-period={period.id}>
+              {period.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="card relative mt-3 p-5! md:p-7!" data-reveal data-graph>
+          <div class="scroller overflow-x-auto pb-2">
+            <div
+              class="min-w-max lg:min-w-0"
+              role="img"
+              aria-label={`All accounts, last 12 months: ${contributions(totals(periods[0])[0])}`}
+              data-calendar
+              set:html={graphHtml(periods[0], -1)}
+            />
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-(--muted)">
+            <span>Updated {updated.format(new Date())}</span>
+            <span class="flex items-center gap-1" aria-hidden="true">
+              Less
+              {[0, 1, 2, 3, 4].map((level) => (
+                <span class="day size-3" data-level={level} />
+              ))}
+              More
+            </span>
+          </div>
+          <div class="day-tip" data-tip hidden />
+        </div>
+
+        <dl class="mt-8 flex flex-wrap gap-x-14 gap-y-5" data-reveal>
+          {["Active days", "Longest streak, in days", "Most in one day"].map((label, i) => (
+            <div class="flex flex-col-reverse">
+              <dt class="text-sm text-(--muted)">{label}</dt>
+              <dd class="font-display text-3xl font-extrabold" data-stat>
+                {stats(series(periods[0], -1))[i]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <script
+          type="application/json"
+          data-activity
+          set:html={JSON.stringify({ accounts, periods })}
+        />
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import {
+    contributions,
+    dateAt,
+    graphHtml,
+    number,
+    series,
+    stats,
+    totals,
+    type Account,
+    type Period,
+  } from "../../scripts/graph";
+
+  const json = document.querySelector("[data-activity]")?.textContent;
+  if (json) {
+    const { accounts, periods } = JSON.parse(json) as { accounts: Account[]; periods: Period[] };
+    const find = <T extends Element = HTMLElement>(selector: string) =>
+      document.querySelector<T>(`#activity ${selector}`)!;
+    const findAll = (selector: string) => [
+      ...document.querySelectorAll<HTMLElement>(`#activity ${selector}`),
+    ];
+
+    const graph = find("[data-graph]");
+    const calendar = find("[data-calendar]");
+    const scroller = find(".scroller");
+    const tip = find("[data-tip]");
+    const accountButtons = findAll("[data-account]");
+    const yearButtons = findAll("[data-period]");
+    const longDate = new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
+    let account = -1;
+    let period = periods[0];
+
+    // Narrow screens scroll the graph: start at the most recent weeks.
+    const showLatest = () => scroller.scrollTo({ left: scroller.scrollWidth, behavior: "instant" });
+    const hideTip = () => {
+      tip.hidden = true;
+      calendar.querySelector(".day.is-on")?.classList.remove("is-on");
+    };
+
+    const render = () => {
+      hideTip();
+      const sums = totals(period);
+      accountButtons.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i - 1 === account));
+        button.querySelector("[data-total]")!.textContent = number(sums[i]);
+      });
+      yearButtons.forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.dataset.period === period.id))
+      );
+      stats(series(period, account)).forEach(
+        (value, i) => (findAll("[data-stat]")[i].textContent = String(value))
+      );
+      const name = account < 0 ? "All accounts" : `@${accounts[account].user}`;
+      calendar.setAttribute(
+        "aria-label",
+        `${name}, ${period.label}: ${contributions(sums[account + 1])}`
+      );
+      calendar.innerHTML = graphHtml(period, account);
+      showLatest();
+    };
+
+    accountButtons.forEach((button) =>
+      button.addEventListener("click", () => {
+        account = Number(button.dataset.account);
+        render();
+      })
+    );
+    yearButtons.forEach((button) =>
+      button.addEventListener("click", () => {
+        period = periods.find((p) => p.id === button.dataset.period)!;
+        render();
+      })
+    );
+
+    // Hover (or tap) a day to see its count, split by account in the combined view.
+    const showTip = (event: Event) => {
+      const cell = (event.target as Element).closest<HTMLElement>("[data-day]");
+      if (!cell) return;
+      hideTip();
+      cell.classList.add("is-on");
+
+      const day = Number(cell.dataset.day);
+      const lines = [
+        ["strong", contributions(series(period, account)[day])],
+        ["span", longDate.format(dateAt(period.start, day))],
+        ...(account < 0
+          ? accounts
+              .map((a, i) => ({ user: a.user, n: period.counts[i][day] }))
+              .filter(({ n }) => n)
+              .map(({ user, n }) => ["small", `@${user}: ${number(n)}`])
+          : []),
+      ];
+      tip.replaceChildren(
+        ...lines.map(([tag, text]) =>
+          Object.assign(document.createElement(tag), { textContent: text })
+        )
+      );
+      tip.hidden = false;
+
+      const box = graph.getBoundingClientRect();
+      const at = cell.getBoundingClientRect();
+      const half = tip.offsetWidth / 2;
+      const x = at.left - box.left + at.width / 2;
+      tip.style.left = `${Math.min(Math.max(x, half + 8), box.width - half - 8)}px`;
+      tip.style.top = `${at.top - box.top - 8}px`;
+    };
+
+    calendar.addEventListener("pointerover", showTip);
+    calendar.addEventListener("click", showTip);
+    calendar.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") hideTip();
+    });
+    scroller.addEventListener("scroll", hideTip, { passive: true });
+    document.addEventListener("pointerdown", (event) => {
+      if (!calendar.contains(event.target as Node)) hideTip();
+    });
+
+    showLatest();
+
+    // Sweep the squares in, week by week, the first time the graph is seen.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        graph.classList.add("is-in");
+        observer.disconnect();
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(graph);
+  }
+</script>

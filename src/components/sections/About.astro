@@ -1,0 +1,51 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { about, experience, facts, resetlabs } from "../../data/site";
+
+const [current] = experience;
+---
+
+<section id="about" class="section bg-glow">
+  <div class="wrap">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <SectionHead kicker="About" title="A developer who likes the whole stack" spacing="mb-3" />
+        <div class="space-y-6" data-reveal>
+          <p class="text-xl leading-relaxed md:text-2xl">{about[0]}</p>
+          <p class="leading-relaxed text-(--muted)">{about[1]}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="card" data-reveal data-spotlight>
+          <p class="kicker">Right now</p>
+          <p class="font-display mt-3 text-xl font-bold">{current.role}</p>
+          <p class="text-sm text-(--muted)">{current.company}</p>
+          <p class="font-display mt-4 text-xl font-bold">{resetlabs.role}</p>
+          <a href={resetlabs.href} target="_blank" rel="noopener" class="link text-sm">
+            {resetlabs.name}
+          </a>
+        </div>
+
+        <dl class="card space-y-3 text-sm" data-reveal data-spotlight>
+          {
+            facts.map((fact) => (
+              <div class="flex justify-between gap-4">
+                <dt class="text-(--muted)">{fact.label}</dt>
+                <dd class="text-right font-medium">{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="card" data-reveal data-spotlight>
+          <p class="flex items-center gap-2.5 font-semibold">
+            <span class="pulse-dot size-2.5 rounded-full bg-green-500"></span>
+            Open to opportunities
+          </p>
+          <p class="mt-2 text-sm text-(--muted)">Project-based work and consulting</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

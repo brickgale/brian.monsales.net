@@ -1,250 +1,101 @@
 <script lang="ts">
-  import { XIcon, AlignRightIcon, Sun, Moon } from "@lucide/svelte";
-  import { fly } from "svelte/transition";
-  import { useClickOutside } from "../lib/useClickOutside";
-  import { themeStore } from "../lib/themeStore";
+  import { onMount } from "svelte";
+  import { nav } from "../data/site";
 
-  type ClassConfig = {
-    mobile: string;
+  let open = $state(false);
+  let dark = $state(false);
+  let active = $state("");
+
+  const icons = {
+    sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+    moon: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    close: "M6 6l12 12M18 6 6 18",
   };
 
-  let isMobileNavOpen = $state<boolean>(false);
-  let activeAnchor = $state<string>("about");
-  let isScrolled = $state<boolean>(false);
-  let isDarkSection = $state<boolean>(false);
-  let headerRef = $state<HTMLElement>();
-  let mobileNavRef = $state<HTMLElement>();
-  let hamburgerRef = $state<HTMLButtonElement>();
-
-  const anchors = ["home", "about", "experience", "projects"];
-  const defaultClasses: ClassConfig = {
-    mobile:
-      "text-xl font-semibold py-4 px-6 my-2 text-(--section-muted) hover:text-(--ui-primary) hover:bg-[#14b8a614] rounded-lg transition-all duration-300 capitalize border-l-2 border-transparent hover:border-(--ui-primary) mobile-nav-item",
-  };
-  const activeClasses: ClassConfig = {
-    mobile: "active !text-[var(--ui-primary)] !bg-[#14b8a622] !border-(--ui-primary)",
-  };
-
-  const isInvertedHeader = (): boolean => theme === "light" && isDarkSection;
-
-  const desktopAnchorClasses = (anchor: string): string => {
-    const base = isInvertedHeader()
-      ? "text-sm font-medium px-4 py-2 text-white/70 hover:text-white transition-all duration-300 capitalize"
-      : "text-sm font-medium px-4 py-2 text-(--section-muted) hover:text-(--ui-primary) transition-all duration-300 capitalize";
-
-    return activeAnchor === anchor ? `${base} active !text-(--ui-primary)` : base;
-  };
-
-  const mobileAnchorClasses = (anchor: string): string => {
-    return activeAnchor === anchor
-      ? `${defaultClasses.mobile} ${activeClasses.mobile}`
-      : defaultClasses.mobile;
-  };
-
-  const themeToggleClasses = (): string => {
-    return isInvertedHeader()
-      ? "ml-2 p-2 text-white/70 hover:text-white transition-all duration-300"
-      : "ml-2 p-2 text-(--section-muted) hover:text-(--section-text) transition-all duration-300";
-  };
-
-  const logoColorClass = (): string => {
-    return theme === "dark" || isInvertedHeader() ? "bg-white" : "bg-zinc-900";
-  };
-
-  const mobileToggleClasses = (): string => {
-    return isInvertedHeader()
-      ? "md:hidden text-2xl text-white focus:outline-none z-60 flex justify-center items-center"
-      : "md:hidden text-2xl text-(--section-text) focus:outline-none z-60 flex justify-center items-center";
-  };
-
-  let theme = $state<"dark" | "light">("dark");
-
-  $effect(() => {
-    themeStore.init();
-    themeStore.subscribe((t) => (theme = t));
-  });
-
-  $effect(() => {
-    const updateHeaderState = () => {
-      isScrolled = window.scrollY > 16;
-
-      const headerBottom = headerRef?.getBoundingClientRect().bottom ?? 64;
-      const probeY = Math.min(window.innerHeight - 1, Math.max(1, headerBottom + 8));
-      const probeElement = document.elementFromPoint(window.innerWidth / 2, probeY);
-
-      isDarkSection = probeElement?.closest('[data-theme="dark"]') !== null;
-    };
-
-    updateHeaderState();
-    window.addEventListener("scroll", updateHeaderState, { passive: true });
-    window.addEventListener("resize", updateHeaderState);
-
-    return () => {
-      window.removeEventListener("scroll", updateHeaderState);
-      window.removeEventListener("resize", updateHeaderState);
-    };
-  });
-
-  $effect(() => {
-    const updateActiveFromScroll = () => {
-      const triggerY = window.innerHeight * 0.35;
-      let nextActive = activeAnchor;
-
-      for (const id of anchors) {
-        const section = document.getElementById(id);
-        if (!section) continue;
-
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= triggerY && rect.bottom > triggerY) {
-          nextActive = id;
-        }
-      }
-
-      if (nextActive !== activeAnchor) {
-        addActiveToNav(nextActive);
-      }
-    };
-
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    window.addEventListener("resize", updateActiveFromScroll);
-
-    return () => {
-      window.removeEventListener("scroll", updateActiveFromScroll);
-      window.removeEventListener("resize", updateActiveFromScroll);
-    };
-  });
-
-  // Click outside handler for mobile nav
-  $effect(() => {
-    if (isMobileNavOpen) {
-      return useClickOutside(() => {
-        isMobileNavOpen = false;
-      }, [mobileNavRef, hamburgerRef]);
-    }
-  });
-
-  function handleClick(e: MouseEvent, name: string): void {
-    if (typeof name !== "undefined") {
-      addActiveToNav(name);
-      isMobileNavOpen = false;
-    }
+  function toggleTheme() {
+    dark = !dark;
+    const theme = dark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
   }
 
-  function handleLogoClick(e: MouseEvent): void {
-    e.preventDefault();
-    isMobileNavOpen = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    // Keep URL clean when returning to the top section.
-    if (window.location.hash) {
-      const cleanUrl = `${window.location.pathname}${window.location.search}`;
-      window.history.replaceState(null, "", cleanUrl);
-    }
-  }
-
-  function addActiveToNav(name: string): void {
-    activeAnchor = name;
-  }
+  onMount(() => {
+    dark = document.documentElement.dataset.theme === "dark";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) active = `#${entry.target.id}`;
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  });
 </script>
 
-<header
-  bind:this={headerRef}
-  class={`fixed inset-x-0 top-0 z-50 px-6 md:px-12 lg:px-20 border-b transition-all duration-300 ${isInvertedHeader() ? "border-white/10" : "border-(--pill-border)"} ${isScrolled ? (isInvertedHeader() ? "bg-black/35 backdrop-blur-md" : "bg-(--section-bg)/20 backdrop-blur-md") : "bg-transparent"}`}
->
-  <div class="flex justify-between items-center py-2 max-w-7xl mx-auto w-full relative z-50">
-    <a
-      href="#hero"
-      onclick={handleLogoClick}
-      class="text-2xl font-bold relative"
-      data-aos="fade-right"
-      data-aos-delay="200"
-      aria-label="logo"
-    >
-      <span
-        class={`logo w-8 h-8 top-1 inline-block hover:bg-(--ui-primary) relative z-20 ${logoColorClass()}`}
-      ></span>
-    </a>
+{#snippet icon(path: string)}
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"><path d={path} /></svg
+  >
+{/snippet}
 
-    <!-- Hamburger Menu Button -->
-    <button
-      bind:this={hamburgerRef}
-      class={mobileToggleClasses()}
-      aria-label="Toggle navigation"
-      onclick={() => (isMobileNavOpen = !isMobileNavOpen)}
-      data-aos="fade-left"
-      data-aos-delay="200"
-    >
-      {#if isMobileNavOpen}
-        <XIcon size="30" />
-      {:else}
-        <AlignRightIcon size="30" />
-      {/if}
-    </button>
+<svelte:window onkeydown={(e) => e.key === "Escape" && (open = false)} />
 
-    <!-- Desktop Navigation -->
-    <nav
-      id="desktop-nav"
-      class="hidden md:flex items-center gap-1"
-      data-aos="fade-left"
-      data-aos-delay="200"
-    >
-      {#each anchors as anchor}
-        <a
-          href={`#${anchor}`}
-          data-name={anchor}
-          class={desktopAnchorClasses(anchor)}
-          onclick={(e) => handleClick(e, anchor)}
-        >
-          {anchor}
-        </a>
-      {/each}
-      <button onclick={themeStore.toggle} aria-label="Toggle theme" class={themeToggleClasses()}>
-        {#if theme === "light"}
-          <Moon size={16} />
-        {:else}
-          <Sun size={16} />
-        {/if}
-      </button>
-    </nav>
-
-    <!-- Mobile Navigation -->
-    {#if isMobileNavOpen}
-      <nav
-        bind:this={mobileNavRef}
-        id="mobile-nav"
-        class="fixed top-0 right-0 h-screen w-[280px] flex flex-col pt-20 px-6 z-50 md:hidden border-l border-(--pill-border) mobile-nav-menu"
-        style="background: var(--section-bg); color: var(--section-text);"
-        transition:fly={{ x: 280, duration: 300, opacity: 1 }}
-      >
-        {#each anchors as anchor, i}
-          <a
-            href={`#${anchor}`}
-            data-name={anchor}
-            class={mobileAnchorClasses(anchor)}
-            onclick={(e) => handleClick(e, anchor)}
-            style="animation-delay: {100 + i * 50}ms"
-          >
-            {anchor}
-          </a>
-        {/each}
+<header class="fixed inset-x-0 top-3 z-50 px-6">
+  <div
+    class="mx-auto max-w-[1112px] rounded-3xl border border-white/12 bg-[#101413]/80 text-white shadow-lg backdrop-blur-md"
+  >
+    <div class="flex items-center justify-between py-2 pr-2 pl-5">
+      <a href="#home" class="flex items-center gap-2.5 font-display text-lg font-bold">
+        <span class="logo inline-block size-6 bg-white"></span>
+        Brian Monsales
+      </a>
+      <div class="flex items-center gap-1">
+        <nav class="hidden items-center md:flex" aria-label="Main">
+          {#each nav as link}
+            <a
+              href={link.href}
+              class="rounded-full px-3 py-2 text-sm transition-colors hover:text-white {active ===
+              link.href
+                ? 'text-accent-soft'
+                : 'text-white/65'}">{link.label}</a
+            >
+          {/each}
+        </nav>
         <button
-          onclick={() => {
-            themeStore.toggle();
-            isMobileNavOpen = false;
-          }}
-          aria-label="Toggle theme"
-          class="text-xl font-semibold py-4 px-6 my-2 text-(--section-muted) hover:text-(--ui-primary) hover:bg-[#14b8a614] rounded-lg transition-all duration-300 flex items-center gap-3 border-l-2 border-transparent hover:border-(--ui-primary) mobile-nav-item"
-          style="animation-delay: {100 + anchors.length * 50}ms"
+          class="grid size-10 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+          onclick={toggleTheme}
+          aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
         >
-          {#if theme === "light"}
-            <Moon size={20} />
-            <span>Dark Mode</span>
-          {:else}
-            <Sun size={20} />
-            <span>Light Mode</span>
-          {/if}
+          {@render icon(dark ? icons.sun : icons.moon)}
         </button>
+        <button
+          class="grid size-10 place-items-center rounded-full hover:bg-white/10 md:hidden"
+          onclick={() => (open = !open)}
+          aria-label="Menu"
+          aria-expanded={open}
+        >
+          {@render icon(open ? icons.close : icons.menu)}
+        </button>
+      </div>
+    </div>
+    {#if open}
+      <nav class="flex flex-col border-t border-white/10 p-2 md:hidden" aria-label="Mobile">
+        {#each nav as link}
+          <a
+            href={link.href}
+            onclick={() => (open = false)}
+            class="rounded-xl px-4 py-3 text-white/80 hover:bg-white/10">{link.label}</a
+          >
+        {/each}
       </nav>
     {/if}
   </div>

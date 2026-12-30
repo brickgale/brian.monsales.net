@@ -1,0 +1,16 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  sub?: string;
+  /** Space under the heading. */
+  spacing?: string;
+}
+const { kicker, title, sub, spacing = "mb-12 md:mb-16" } = Astro.props;
+---
+
+<div class:list={["max-w-2xl", spacing]} data-reveal>
+  <p class="kicker">{kicker}</p>
+  <h2 class="title">{title}</h2>
+  {sub && <p class="text-lg text-(--muted)">{sub}</p>}
+</div>

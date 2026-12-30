@@ -1,0 +1,48 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { experience } from "../../data/site";
+
+const groups = [experience.slice(0, 4), experience.slice(4)];
+---
+
+<section id="experience" class="section section-alt bg-glow">
+  <div class="wrap">
+    <SectionHead kicker="Experience" title="Work history" />
+    {
+      groups.map((group, g) => {
+        const list = (
+          <ol>
+            {group.map((e) => (
+              <li
+                class="grid gap-2 border-t border-(--line) py-8 md:grid-cols-[260px_1fr] md:gap-10"
+                data-reveal={g === 0 ? "" : undefined}
+              >
+                <div>
+                  <p class="accent-text text-sm font-semibold">{e.period}</p>
+                  <p class="font-semibold">{e.company}</p>
+                </div>
+                <div>
+                  <h3 class="font-display text-xl">{e.role}</h3>
+                  <p class="mt-2 mb-4 max-w-2xl text-(--muted)">{e.body}</p>
+                  <ul class="flex flex-wrap gap-2">
+                    {e.tags.map((t) => (
+                      <li class="chip">{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        );
+        return g === 0 ? (
+          list
+        ) : (
+          <details>
+            <summary class="btn btn-ghost mt-4">Show earlier roles (2013 — 2016)</summary>
+            <div class="mt-8">{list}</div>
+          </details>
+        );
+      })
+    }
+  </div>
+</section>

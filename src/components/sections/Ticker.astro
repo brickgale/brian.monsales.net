@@ -1,0 +1,38 @@
+---
+import { tech } from "../../data/site";
+---
+
+<div class="ticker overflow-hidden border-b border-(--line) py-5">
+  <ul class="ticker-track flex w-max" aria-label="Technologies I work with">
+    {
+      [false, true].map((copy) =>
+        tech.map((t) => (
+          <li
+            class:list={["mr-9 flex items-center gap-2.5 text-sm font-medium", copy && "is-copy"]}
+            aria-hidden={copy ? "true" : undefined}
+          >
+            <span class="grid size-8 place-items-center rounded-lg border border-black/8 bg-white">
+              <img
+                src={`/svg_icons/${t.icon}.svg`}
+                alt=""
+                class:list={[
+                  "size-4.5 object-contain",
+                  ["php", "bash"].includes(t.icon) && "brightness-30",
+                  // Logos drawn in white for dark backgrounds: the tiles here are white.
+                  [
+                    "astro_dark",
+                    "github-dark",
+                    "jquery_dark",
+                    "prisma_dark",
+                    "socketio-dark",
+                  ].includes(t.icon) && "brightness-0",
+                ]}
+              />
+            </span>
+            {t.name}
+          </li>
+        ))
+      )
+    }
+  </ul>
+</div>
