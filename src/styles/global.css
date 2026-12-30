@@ -208,7 +208,8 @@
     width: 120px;
     height: 120px;
     rotate: 16deg;
-    opacity: 0.05;
+    opacity: 0.03;
+    filter: blur(1.5px);
     fill: none;
     stroke-width: 2.25;
     stroke-linecap: round;
