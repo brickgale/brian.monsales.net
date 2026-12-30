@@ -102,6 +102,7 @@
   }
   /* Bands that stay dark in both themes. */
   .band-dark {
+    --text: #e8eceb;
     --surface: #1a1e1d;
     --muted: #9aa8a4;
     --line: rgb(255 255 255 / 0.1);
@@ -264,6 +265,62 @@
   }
   .day[data-level="4"] {
     background: #5eead4;
+  }
+  .day.is-on {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
+  .day-tip {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    translate: -50% -100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #06110f;
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .day-tip[hidden] {
+    display: none;
+  }
+  .day-tip strong {
+    font-size: 13px;
+  }
+  .day-tip span,
+  .day-tip small {
+    color: var(--muted);
+  }
+  .years {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-block: 2px;
+    scrollbar-width: thin;
+  }
+  .year {
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .year:hover {
+    border-color: var(--color-accent);
+  }
+  .year[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: rgb(20 184 166 / 0.1);
+    color: var(--text);
+    font-weight: 600;
   }
   .chip {
     border: 1px solid var(--line);
