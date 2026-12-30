@@ -1,0 +1,165 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { getContributions } from "../../data/contributions";
+
+// A production build stops if GitHub can't be read; local dev just skips the section.
+const data = await getContributions().catch((error) => {
+  if (!import.meta.env.DEV) throw error;
+  console.warn(error);
+  return null;
+});
+
+const format = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+const count = (n: number) => `${n.toLocaleString("en-US")} contribution${n === 1 ? "" : "s"}`;
+
+// One label above the first week of each month, skipping any that would collide.
+function monthLabels(days: { date: string }[]) {
+  const labels: { week: number; text: string }[] = [];
+  for (let week = 0; week * 7 < days.length; week++) {
+    const text = month.format(new Date(days[week * 7].date));
+    if (labels.at(-1)?.text === text) continue;
+    if (labels.length && week - labels.at(-1)!.week < 3) labels.pop();
+    labels.push({ week, text });
+  }
+  return labels;
+}
+---
+
+{
+  data && (
+    <section id="activity" class="section band-dark bg-grid bg-glow">
+      <div class="wrap">
+        <SectionHead
+          kicker="GitHub activity"
+          title="A year in green squares"
+          sub="Contributions from my personal and work accounts over the last 12 months."
+        />
+
+        <div
+          class="grid grid-cols-2 gap-3 lg:grid-cols-4"
+          role="group"
+          aria-label="Show account"
+          data-reveal
+        >
+          {data.calendars.map((c, i) => (
+            <button type="button" class="account" aria-pressed={i === 0} data-account={c.id}>
+              <span class="text-xs text-(--muted)">{c.label}</span>
+              <span class="truncate text-sm font-semibold">
+                {c.user ? `@${c.user}` : "Combined"}
+              </span>
+              <span class="stat-number mt-2">{c.total.toLocaleString("en-US")}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="card mt-3 p-5! md:p-7!" data-reveal data-graph>
+          {data.calendars.map((c, i) => {
+            const weeks = Math.ceil(c.days.length / 7);
+            const columns = `grid-template-columns: repeat(${weeks}, minmax(10px, 1fr))`;
+            return (
+              <div data-panel={c.id} hidden={i !== 0}>
+                <div class="scroller overflow-x-auto pb-2">
+                  <div class="min-w-max lg:min-w-0">
+                    <div class="mb-2 grid gap-[3px] text-[11px] text-(--muted)" style={columns}>
+                      {monthLabels(c.days).map((m) => (
+                        <span class="row-start-1 w-0" style={`grid-column: ${m.week + 1}`}>
+                          {m.text}
+                        </span>
+                      ))}
+                    </div>
+                    <div
+                      class="grid grid-flow-col grid-rows-7 gap-[3px]"
+                      style={columns}
+                      role="img"
+                      aria-label={`${c.label}: ${count(c.total)} in the last 12 months`}
+                    >
+                      {c.days.map((d, index) => (
+                        <span
+                          class="day"
+                          data-level={d.level}
+                          style={`--week: ${Math.floor(index / 7)}`}
+                          title={`${count(d.count)} on ${format.format(new Date(d.date))}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-(--muted)">
+                  {c.user ? (
+                    <a
+                      href={`https://github.com/${c.user}`}
+                      target="_blank"
+                      rel="noopener"
+                      class="link"
+                    >
+                      View @{c.user} on GitHub
+                    </a>
+                  ) : (
+                    <span>Updated {format.format(new Date())}</span>
+                  )}
+                  <span class="flex items-center gap-1" aria-hidden="true">
+                    Less
+                    {[0, 1, 2, 3, 4].map((level) => (
+                      <span class="day size-3" data-level={level} />
+                    ))}
+                    More
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <dl class="mt-8 flex flex-wrap gap-x-14 gap-y-5" data-reveal>
+          {[
+            [data.activeDays, "Active days"],
+            [data.longestStreak, "Longest streak, in days"],
+            [data.busiestDay, "Most in one day"],
+          ].map(([value, label]) => (
+            <div class="flex flex-col-reverse">
+              <dt class="text-sm text-(--muted)">{label}</dt>
+              <dd class="font-display text-3xl font-extrabold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-account]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+  const graph = document.querySelector<HTMLElement>("[data-graph]");
+
+  // Narrow screens scroll the graph: start at the most recent weeks.
+  const showLatest = () =>
+    graph
+      ?.querySelectorAll(".scroller")
+      .forEach((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const id = button.dataset.account;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+      showLatest();
+    })
+  );
+
+  showLatest();
+
+  // Sweep the squares in, week by week, the first time the graph is seen.
+  if (graph) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        graph.classList.add("is-in");
+        observer.disconnect();
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(graph);
+  }
+</script>

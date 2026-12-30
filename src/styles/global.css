@@ -221,6 +221,50 @@
     font-size: 11px;
     font-weight: 400;
   }
+  .account {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    padding: 16px 18px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      transform 0.2s;
+  }
+  .account:hover {
+    transform: translateY(-2px);
+  }
+  .account[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: rgb(20 184 166 / 0.1);
+  }
+  .account .stat-number {
+    font-size: 36px;
+  }
+  .day {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.07);
+  }
+  .day[data-level="1"] {
+    background: #0f4f47;
+  }
+  .day[data-level="2"] {
+    background: #0f766e;
+  }
+  .day[data-level="3"] {
+    background: #14b8a6;
+  }
+  .day[data-level="4"] {
+    background: #5eead4;
+  }
   .chip {
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -285,6 +329,19 @@
   }
   to {
     background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-in .day[style] {
+    animation: day-in 0.5s ease-out backwards;
+    animation-delay: calc(var(--week) * 18ms);
+  }
+}
+@keyframes day-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
   }
 }
 
