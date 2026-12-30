@@ -6,7 +6,7 @@ import "@styles/global.css";
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon-light.png" />
     <meta property="og:title" content="Brian Monsales / Portfolio" />
     <meta
@@ -22,13 +22,14 @@ import "@styles/global.css";
   <body>
     <script is:inline>
       (function () {
-        const saved = localStorage.getItem("theme") ?? "dark";
+        const saved = localStorage.getItem("theme") ?? "light";
         document.documentElement.setAttribute("data-theme", saved);
       })();
     </script>
-    <div class="main-container">
-      <slot />
-    </div>
+    <slot />
+    <script>
+      import "@scripts/motion";
+    </script>
     <script is:inline>
       const updateFavicon = (isDark) => {
         const favicon = document.getElementById("favicon");

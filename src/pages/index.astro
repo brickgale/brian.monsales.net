@@ -1,20 +1,28 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.svelte";
-import Hero from "@components/Hero.svelte";
-import About from "@components/About.svelte";
-import Experience from "@components/Experience.svelte";
-import Projects from "@components/Projects.svelte";
-import Footer from "@components/Footer.svelte";
-import App from "@components/App.svelte";
+import Hero from "@components/sections/Hero.astro";
+import Ticker from "@components/sections/Ticker.astro";
+import About from "@components/sections/About.astro";
+import Services from "@components/sections/Services.astro";
+import SideProjects from "@components/sections/SideProjects.astro";
+import Work from "@components/sections/Work.astro";
+import Experience from "@components/sections/Experience.astro";
+import Process from "@components/sections/Process.astro";
+import Contact from "@components/sections/Contact.astro";
 ---
 
 <Layout>
-  <App client:load />
   <Header client:load />
-  <Hero client:load />
-  <About client:load />
-  <Experience />
-  <Projects client:load />
-  <Footer />
+  <main>
+    <Hero />
+    <Ticker />
+    <About />
+    <Services />
+    <SideProjects />
+    <Work />
+    <Experience />
+    <Process />
+  </main>
+  <Contact />
 </Layout>

@@ -1,0 +1,38 @@
+---
+import CopyEmail from "@components/CopyEmail.svelte";
+import { email, socials } from "../../data/site";
+---
+
+<section id="contact" class="section band-dark">
+  <div class="wrap text-center" data-reveal>
+    <p class="kicker">Contact</p>
+    <h2 class="title">Let's work together</h2>
+    <p class="mx-auto max-w-xl text-lg text-(--muted)">
+      Tell me what you're building or what's slowing you down. I'm open to project-based work and
+      consulting.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href={`mailto:${email}`} class="btn btn-primary" data-magnet>Email me</a>
+      <CopyEmail client:visible />
+    </div>
+    <p class="mt-4 text-sm text-(--muted)">{email}</p>
+  </div>
+</section>
+<footer class="band-dark pb-10">
+  <div
+    class="wrap flex flex-wrap justify-between gap-4 border-t border-white/10 pt-8 text-sm text-(--muted)"
+  >
+    <span>© {new Date().getFullYear()} Brian Monsales</span>
+    <ul class="flex gap-6">
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" class="hover:text-white">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

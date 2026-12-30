@@ -1,0 +1,14 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  sub?: string;
+}
+const { kicker, title, sub } = Astro.props;
+---
+
+<div class="mb-12 max-w-2xl md:mb-16" data-reveal>
+  <p class="kicker">{kicker}</p>
+  <h2 class="title">{title}</h2>
+  {sub && <p class="text-lg text-(--muted)">{sub}</p>}
+</div>
